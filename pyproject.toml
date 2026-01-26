@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iuclid-decoder"
+version = "0.1.0"
+description = "A package for processing REACH Study Results from IUCLID dossiers"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Paulina Körner, Juliane Glüge"}
+]
+maintainers = [
+    {name = "Paulina Körner, Juliane Glüge"}
+]
+keywords = ["IUCLID", "REACH", "chemistry", "toxicology", "data extraction"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+dependencies = [
+    "pandas>=1.3.0",
+    "numpy>=1.20.0",
+    "structlog>=21.0.0",
+    "tqdm>=4.60.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/pkoerner6/IUCLID-Decoder"
+Repository = "https://github.com/pkoerner6/IUCLID-Decoder"
+Issues = "https://github.com/pkoerner6/IUCLID-Decoder/issues"
+
+[tool.setuptools]
+packages = ["iuclid_decoder"]
+
+[tool.setuptools.package-data]
+iuclid_decoder = ["*.py"]

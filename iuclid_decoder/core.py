@@ -11,14 +11,8 @@ from .iuclid_parser_utils import create_connection
 
 log = structlog.get_logger()
 
-def decrypt_reach_results( # retrieve_reach_study_results(
-    path_dossiers: str,
-    path_to_save: str,
-    subtypes: List[str] = None,
-    save_to_excel: bool = False
-):
-    if subtypes is None:
-        subtypes = [
+def get_all_subtypes() -> List[str]:
+    subtypes = [
             "AcuteToxicityDermal",
             "AcuteToxicityInhalation",
             "AcuteToxicityOral",
@@ -82,6 +76,16 @@ def decrypt_reach_results( # retrieve_reach_study_results(
             "Viscosity",
             "WaterSolubility",
         ]
+    return subtypes
+
+def decrypt_reach_results( # retrieve_reach_study_results(
+    path_dossiers: str,
+    path_to_save: str,
+    subtypes: List[str] = None,
+    save_to_excel: bool = False
+):
+    if subtypes is None:
+        subtypes = get_all_subtypes()
  
     dataframes = {}
 
@@ -129,7 +133,8 @@ def decrypt_reach_results( # retrieve_reach_study_results(
         
         # Save the dataframe to the SQLite database as a table named after the current subtype
         if not df.empty:
-            current_directory = os.path.dirname(os.path.abspath(__file__))
+            current_path = os.getcwd()
+            current_directory = os.path.dirname(current_path)
             database = os.path.join(current_directory, f"{path_to_save}.db")
             conn = create_connection(database)
             df.to_sql(subtype, conn, if_exists='replace', index=False)

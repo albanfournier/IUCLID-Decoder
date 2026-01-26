@@ -9,7 +9,6 @@ from typing import List, Dict
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 
-sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from iuclid_decoder.iuclid_parser_utils import unzip_i6z_files
 from iuclid_decoder.iuclid_parser_utils import check_if_exists
 from iuclid_decoder.iuclid_parser_utils import find_info_in_manifest_per_doc
