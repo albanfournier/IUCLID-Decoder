@@ -2,7 +2,7 @@
 
 ## Overview
 
-This package processes REACH Study Results and saves the data to an SQLite database and optionally an Excel file. Using this package requires you to first download the REACH Study Results dossiers from the [IUCLID website](https://iuclid6.echa.europa.eu). The REACH Study Results dossiers should be placed in the same directory as the code file where you intend to use the ```iuclid_parser_utils.py``` function.
+This package processes REACH Study Results and saves the data to an SQLite database and optionally an Excel file. Using this package requires you to first download the REACH Study Results dossiers from the [IUCLID website](https://iuclid6.echa.europa.eu/reach-study-results). Currently, you need to have an account to login and accept the license agreement to download the [REACH Study Results](https://iuclid6.echa.europa.eu/reach-study-results). The REACH Study Results dossiers should be placed in the same directory as the code file where you intend to use the ```iuclid_parser_utils.py``` function.
 
 ## Statement of need
 
@@ -41,9 +41,9 @@ The function does not return any value. Instead, it saves the retrieved data fro
 
 ### Example Usage
 ```bash
-from iuclid_decoder import iuclid_parser_utils
+from iuclid_decoder import decrypt_reach_results
 
-iuclid_parser_utils(
+decrypt_reach_results(
     path_dossiers="reach_study_results/reach_study_results_dossiers_23-05-2023",
     subtypes = [
         "AcuteToxicityDermal",

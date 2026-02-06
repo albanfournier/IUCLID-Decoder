@@ -82,8 +82,24 @@ def decrypt_reach_results( # retrieve_reach_study_results(
     path_dossiers: str,
     path_to_save: str,
     subtypes: List[str] = None,
-    save_to_excel: bool = False
+    save_to_excel: bool = False,
+    save_to_csv: bool = False,
 ):
+    """
+    Decrypt and parse REACH study results from IUCLID dossier files.
+    
+    Args:
+        path_dossiers: Path to directory containing .i6z dossier files
+        path_to_save: Path to save output files. Can be:
+            - Absolute path (e.g., 'C:/data/output/results')
+            - Relative filename (e.g., 'results') - saves in current directory
+            Files will be saved as '{path_to_save}.db' and optionally '{path_to_save}.xlsx'
+        subtypes: List of study subtypes to process. If None, processes all available subtypes
+        save_to_excel: If True, also saves data to Excel file (max 31 sheets due to Excel limits)
+        save_to_csv: If True, also saves data to CSV files for each subtype
+    Returns:
+        None. Saves data to SQLite database and optionally Excel file.
+    """
     if subtypes is None:
         subtypes = get_all_subtypes()
  
@@ -133,17 +149,27 @@ def decrypt_reach_results( # retrieve_reach_study_results(
         
         # Save the dataframe to the SQLite database as a table named after the current subtype
         if not df.empty:
-            current_path = os.getcwd()
-            current_directory = os.path.dirname(current_path)
-            database = os.path.join(current_directory, f"{path_to_save}.db")
+            if os.path.isabs(path_to_save):
+                database = f"{path_to_save}.db"
+            else:
+                database = os.path.join(os.getcwd(), f"{path_to_save}.db")
             conn = create_connection(database)
             df.to_sql(subtype, conn, if_exists='replace', index=False)
-
+        # sace to csv
+        if save_to_csv:
+            if os.path.isabs(path_to_save):
+                csv_path = f"{path_to_save}_{subtype}.csv"
+            else:
+                csv_path = os.path.join(os.getcwd(), f"{path_to_save}_{subtype}.csv")
+            df.to_csv(csv_path, index=False)
     # Save the dataframe additionally to excel
     if save_to_excel:
         if len(subtypes) > 31:
             log.warn("You have selected more than 31 subtypes. Only the first 31 will be saved to the Excel file!")
-        excel_path = os.path.join(os.getcwd(), f"{path_to_save}.xlsx")
+        if os.path.isabs(path_to_save):
+            excel_path = f"{path_to_save}.xlsx"
+        else:
+            excel_path = os.path.join(os.getcwd(), f"{path_to_save}.xlsx")
         with pd.ExcelWriter(excel_path, engine='xlsxwriter') as writer:
             for count, (subtype, df) in enumerate(dataframes.items()):
                 if count <= 31:
