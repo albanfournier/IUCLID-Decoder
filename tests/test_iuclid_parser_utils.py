@@ -239,7 +239,7 @@ def test_check_tag_of_children():
                         elif len(element) > 1:  
                             for elem in element:
                                 tags = check_tag_of_children(elem)
-                        elif element[0]: 
+                        elif len(element[0]) > 0:
                             tags = check_tag_of_children(element[0])
                         tags_list.append(tags)
     

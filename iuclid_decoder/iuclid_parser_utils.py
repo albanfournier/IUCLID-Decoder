@@ -197,7 +197,7 @@ def get_values(
                     results=results,
                     subtype=subtype,
                 )
-        elif element[0]: # If a single element is found, continue processing its children
+        elif len(element[0]) > 0: # If a single element is found, continue processing its children
             tags = check_tag_of_children(element[0])
             results = get_values( # Recursion
                 previous_element=element,

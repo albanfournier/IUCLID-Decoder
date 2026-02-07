@@ -2,7 +2,7 @@
 
 ## Overview
 
-This package processes REACH Study Results and saves the data to an SQLite database and optionally an Excel file. Using this package requires you to first download the REACH Study Results dossiers from the [IUCLID website](https://iuclid6.echa.europa.eu/reach-study-results). Currently, you need to have an account to login and accept the license agreement to download the [REACH Study Results](https://iuclid6.echa.europa.eu/reach-study-results). The REACH Study Results dossiers should be placed in the same directory as the code file where you intend to use the ```iuclid_parser_utils.py``` function.
+This package processes REACH Study Results and saves the data to an SQLite database and optionally an Excel file. Using this package requires you to first download the REACH Study Results dossiers from the [IUCLID website](https://iuclid6.echa.europa.eu/reach-study-results). Currently, you need to have an account to login and accept the license agreement to download the [REACH Study Results](https://iuclid6.echa.europa.eu/reach-study-results). The REACH Study Results dossiers should be placed in the same directory as the code file where you intend to use the `iuclid_parser_utils.py` function.
 
 ## Statement of need
 
@@ -23,28 +23,30 @@ pip3 install .
 
 ## Usage
 
-To use the ```iuclid_parser_utils.py``` function in your Python code, you first need to install the ```iuclid_decoder``` package as described above. You may also consider to create a seperate environment. The structure of the directory should be e.g., reach_study_results/reach_study_results_dossier_xx_xx_xxx.i6z. Ensure that the Python script where you intend to use the ```iuclid_parser_utils.py``` function is also in reach_study_results. 
+To use the `decrypt_reach_results.py` function in your Python code, you first need to install the `iuclid_decoder` package as described above. You may also consider to create a seperate environment. The structure of the directory should be e.g., reach_study_results/reach_study_results_dossier_xx_xx_xxx.i6z. Ensure that the Python script where you intend to use the `decrypt_reach_results.py` function is also in reach_study_results. 
 
-If running the code under Windows, please unzip all files before running the function. The structure of the directory should be reach_study_results/reach_study_results_dossier_xx_xx_xxx_unzipped/unzipped_dossiers . Ensure that the Python script where you intend to use the ```iuclid_parser_utils.py``` function is in reach_study_results. 
+If running the code under Windows, please unzip all files before running the function. The structure of the directory should be reach_study_results/reach_study_results_dossier_xx_xx_xxx_unzipped/unzipped_dossiers . Ensure that the Python script where you intend to use the `decrypt_reach_results.py` function is in reach_study_results. 
 
 ### Function Arguments
-The ```iuclid_parser_utils.py``` function accepts four arguments—two required and two optional:
+The `decrypt_reach_results.py` function accepts five arguments—two required and three optional:
 
-- ```path_dossiers``` (required): The path to the REACH study results dossiers as a string. The REACH study results dossiers should be in the same directory as the script where you're using the function.
-- ```path_to_save``` (required): The directory where you want to save the resulting SQLite database and Excel file. You can also provide just a name for the SQLite database and Excel file; in that case, the files will be saved in the same directory as your script.
-- ```subtypes``` (optional): By default, the function retrieves information for all subtypes. Subtypes represent specific study endpoints, such as *AcuteToxicityDermal* or *Hydrolysis*. If you want to retrieve data for specific subtypes only, you can provide a list of the desired subtypes.
-- ```save_to_excel``` (optional): By default, this is set to ```False```. If you want to generate an Excel file in addition to the SQLite database, set this to ```True```. It should only be set to ```True``` if the ```subtypes``` argument is used with no more than 31 subtypes. Otherwise, only the first 31 subtypes will be saved to the Excel file. 
+  - `path_dossiers` (required): The path to the REACH study results dossiers as a string. The REACH study results dossiers should be in the same directory as the script where you're using the function.
+  - `path_to_save` (required): The directory where you want to save the resulting SQLite database and Excel file. You can also provide just a name for the SQLite database and Excel file; in that case, the files will be saved in the same directory as your script.
+  - `subtypes` (optional): By default, the function retrieves information for all subtypes. Subtypes represent specific study endpoints, such as *AcuteToxicityDermal* or *Hydrolysis*. If you want to retrieve data for specific subtypes only, you can provide a list of the desired subtypes.
+  - `save_to_excel` (optional): By default, this is set to `False`. If you want to generate an Excel file in addition to the SQLite database, set this to `True`. It should only be set to `True` if the `subtypes` argument is used with no more than 31 subtypes. Otherwise, only the first 31 subtypes will be saved to the Excel file. 
+  - `save_to_csv` (optional): By default, it is set to `False`. If `True`, the function will save a csv file for each subtype. It does not have the 31 subtypes limit of the `save_to_excel`.
 
 
 ### Function Output
 The function does not return any value. Instead, it saves the retrieved data from the REACH study results dossiers into an SQLite database and, optionally, an Excel file.
 
 ### Example Usage
-```bash
+```python
 from iuclid_decoder import decrypt_reach_results
 
 decrypt_reach_results(
     path_dossiers="reach_study_results/reach_study_results_dossiers_23-05-2023",
+    path_to_save = "results",
     subtypes = [
         "AcuteToxicityDermal",
         "AcuteToxicityInhalation",
@@ -67,5 +69,5 @@ If you encounter any incorrect, unintuitive, or undocumented behavior, please re
 Clearly describe the issue, including steps to reproduce it, expected behavior, and any relevant logs or screenshots.
 
 ### Seeking Support
-For questions about understanding, using, or extending ```iuclid_decoder```, we encourage you to use the GitHub Discussions feature. This platform is better suited for support queries than the issue tracker.
+For questions about understanding, using, or extending `iuclid_decoder`, we encourage you to use the GitHub Discussions feature. This platform is better suited for support queries than the issue tracker.
 
